@@ -113,9 +113,13 @@ systemDark.addEventListener('change', syncButtons);
    so the word resolves raggedly instead of left to right
    ============================================================ */
 const GLYPHS = 'abcdefghijklmnopqrstuvwxyz0123456789#$%&*+=/<>[]{}—·';
+const LETTERS = 'abcdeghknopqsuvxyz';
 
 function scramble(el, duration = 850) {
   const text = el.textContent;
+  // the big name fills its line exactly, so it scrambles through letters only:
+  // a wide symbol would push it past the column for a frame
+  const glyphs = el.dataset.scramble === 'letters' ? LETTERS : GLYPHS;
   const settleAt = Array.from(text, () => 0.12 + Math.random() * 0.72);
   const start = performance.now();
 
@@ -125,7 +129,7 @@ function scramble(el, duration = 850) {
     for (let i = 0; i < text.length; i++) {
       const ch = text[i];
       if (ch === ' ') { out += ' '; continue; }
-      out += k >= settleAt[i] ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+      out += k >= settleAt[i] ? ch : glyphs[(Math.random() * glyphs.length) | 0];
     }
     el.textContent = out;
     if (k < 1) requestAnimationFrame(frame);
@@ -524,3 +528,42 @@ document.addEventListener('keydown', (e) => {
   konamiAt = e.key === KONAMI[konamiAt] ? konamiAt + 1 : (e.key === KONAMI[0] ? 1 : 0);
   if (konamiAt === KONAMI.length) { konamiAt = 0; levelUp(); }
 });
+
+/* ============================================================
+   chrome name — the light band follows the pointer
+   ============================================================ */
+const nameEl = $('#name');
+if (nameEl && motionOK() && finePointer.matches) {
+  addEventListener('pointermove', (e) => {
+    nameEl.style.setProperty('--sx', `${((e.clientX / innerWidth) * 100).toFixed(1)}%`);
+  }, { passive: true });
+}
+
+/* ============================================================
+   outfits — clicking him puts him in the next one. The paths are
+   written out in full so the build sees and ships every image.
+   ============================================================ */
+const OUTFITS = [
+  ['./assets/me-dev.webp', 'in a black code hoodie'],
+  ['./assets/me-hooper.webp', 'in a number 23 jersey, holding a basketball'],
+  ['./assets/me-traveller.webp', 'with a camera, a passport and a suitcase'],
+  ['./assets/me-chill.webp', 'in a cream sweater with headphones'],
+  ['./assets/me-study.webp', 'in a black tee, carrying a laptop'],
+];
+const outfits = $('#outfits');
+const fig = $('#outfits img');
+let outfit = 0;
+// fetch the rest once the page is idle, so a click never waits on the network
+window.addEventListener('load', () => OUTFITS.slice(1).forEach(([src]) => { new Image().src = src; }));
+outfits.addEventListener('click', () => {
+  outfit = (outfit + 1) % OUTFITS.length;
+  const [src, desc] = OUTFITS[outfit];
+  fig.src = src;
+  fig.alt = `a 3d cartoon of nakul ${desc}`;
+  outfits.classList.remove('swap');
+  void outfits.offsetWidth;   // restart the animation on quick clicks
+  outfits.classList.add('swap');
+});
+
+/* project cards lean toward the pointer, like the widgets */
+if (motionOK() && finePointer.matches) $$('.projects a.glass').forEach((el) => springTilt(el));

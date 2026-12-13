@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>nakul patel · software developer &amp; ml engineer</title>
-  <meta name="description" content="nakul patel, software developer and ml engineer. cs + bba at wilfrid laurier, currently at d2l. work, projects, and how to reach me." />
+  <meta name="description" content="nakul patel, software developer and ml engineer. cs + bba at wilfrid laurier, previously at d2l, currently in school, building &amp; applying. work, projects, and how to reach me." />
   <meta name="author" content="Nakul Patel" />
 
   <!-- mobile browser chrome follows the theme; script.js keeps this in sync -->
@@ -15,21 +15,29 @@
        The site URL appears in exactly two places: og:url and og:image below. -->
   <meta property="og:type" content="profile" />
   <meta property="og:title" content="nakul patel · software developer &amp; ml engineer" />
-  <meta property="og:description" content="cs + bba at wilfrid laurier, currently a software developer at d2l. work, projects, and how to reach me." />
+  <meta property="og:description" content="cs + bba at wilfrid laurier. previously at d2l, currently in school, building &amp; applying. work, projects, and how to reach me." />
   <meta property="og:url" content="https://nakul-patel.dev/" />
   <meta property="og:image" content="https://nakul-patel.dev/assets/preview.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="nakul patel, software developer and ml engineer" />
+  <meta property="og:image:alt" content="nakul patel, software developer, new grad september 2027, beside a 3d cartoon of him in a hoodie" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="./assets/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
 
+  <!-- the work logos are css masks, which chrome can fetch late; ask for them up front.
+       masks load in cors mode, so the preloads need crossorigin to be reused -->
+  <link rel="preload" as="image" href="assets/logos/d2l.svg" crossorigin />
+  <link rel="preload" as="image" href="assets/logos/typequicker.svg" crossorigin />
+  <link rel="preload" as="image" href="assets/logos/multiverse.svg" crossorigin />
+  <link rel="preload" as="image" href="assets/logos/definity.svg" crossorigin />
+  <link rel="preload" as="image" href="assets/logos/stouffville.svg" crossorigin />
+  <link rel="preload" as="image" href="assets/logos/riipen.svg" crossorigin />
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@800&display=swap" rel="stylesheet">
 
   <!-- set the stored theme before first paint so there's no flash -->
   <script>
@@ -52,6 +60,8 @@
     <div class="topbar-sentinel" aria-hidden="true"></div>
     <div class="topbar rise">
       <div class="top-links">
+        <a class="mark" href="#main" aria-label="back to top"><img src="./assets/favicon.png" alt="" width="30" height="30" /></a>
+        <span class="top-sep" aria-hidden="true"></span>
         <a class="resume-link" href="./assets/nakul-patel-software-resume.pdf" target="_blank" rel="noopener">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.6H7.2A1.6 1.6 0 0 0 5.6 5.2v13.6A1.6 1.6 0 0 0 7.2 20.4h9.6a1.6 1.6 0 0 0 1.6-1.6V8z"/><path d="M14 3.6V8h4.4"/><path d="M8.8 12.6h6.4M8.8 16h4.2"/></svg><span>resume</span><span class="out" aria-hidden="true">↗</span>
         </a>
@@ -72,7 +82,7 @@
 
     <!-- ===================== intro ===================== -->
     <header class="intro rise">
-      <h1 data-scramble>nakul patel</h1>
+      <h1 class="name chrome" id="name" data-scramble="letters">nakul patel</h1>
       <p class="role"><span id="type" aria-hidden="true">software developer</span><span class="caret" aria-hidden="true"></span><span class="sr-only">software developer and machine learning engineer</span></p>
       <div class="widgets">
         <div class="widget">
@@ -84,25 +94,34 @@
           <span class="w-val">toronto, canada</span>
         </div>
         <div class="widget">
-          <span class="w-head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5V6.2A1.2 1.2 0 0 1 5.2 5h7.6A1.2 1.2 0 0 1 14 6.2v14.3"/><path d="M14 11h4.8A1.2 1.2 0 0 1 20 12.2v8.3"/><path d="M3 20.5h18"/><path d="M7.3 9h3.4M7.3 12.6h3.4M7.3 16.2h3.4"/></svg> currently</span>
-          <span class="w-val">software developer @ d2l</span>
+          <span class="w-head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.4" y="5.2" width="15.2" height="10.4" rx="1.6"/><path d="M2.6 18.8h18.8"/></svg> currently</span>
+          <span class="w-val">in school, building &amp; applying</span>
         </div>
       </div>
     </header>
 
     <!-- ===================== about ===================== -->
     <section class="block rise" id="about">
-      <p>monday's idea, friday's launch. i'm a software developer who builds with ai,
+      <div class="about-text">
+        <p>monday's idea, friday's launch. i'm a software developer who builds with ai,
          open to new grad software roles starting september 2027.</p>
-      <p>i build everything from ai-powered platforms and machine learning models to
+        <p>i build everything from ai-powered platforms and machine learning models to
          games and everyday tools. if there's a problem, i'd rather build the fix than
          complain.</p>
-      <p>ai is part of how i build, not just what i build. i work alongside ai agents
+
+
+        <p>ai is part of how i build, not just what i build. i work alongside ai agents
          every day, so i spend less time on the small stuff and more on the parts that
          actually matter.</p>
-      <p>i like shipping fast and building things people actually use. ten people or ten
+        <p>i like shipping fast and building things people actually use. ten people or ten
          thousand, i do my best work close to the user, on problems that make me think a
          little. building something cool? i'm all ears ;)</p>
+      </div>
+      <figure class="me">
+        <button class="outfits" id="outfits" type="button" aria-label="change his outfit">
+          <img src="./assets/me-dev.webp" alt="a 3d cartoon of nakul in a black code hoodie" width="600" height="915" />
+        </button>
+      </figure>
 
       <div class="marquee">
         <ul class="interests" aria-label="interests">
@@ -133,12 +152,12 @@
     <!-- ===================== work ===================== -->
     <section class="block rise" id="work">
       <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 8.6h16.8v10a1.4 1.4 0 0 1-1.4 1.4H5a1.4 1.4 0 0 1-1.4-1.4z"/><path d="M9 8.6V6.2A1.4 1.4 0 0 1 10.4 4.8h3.2A1.4 1.4 0 0 1 15 6.2v2.4"/><path d="M3.6 13h16.8"/></svg>work</h2>
-      <ul class="list">
+      <ul class="list timeline">
         <li>
           <span class="li-logo" style="--logo: url(assets/logos/d2l.svg)" aria-hidden="true"></span>
           <div class="li-body">
             <div class="li-row">
-              <span class="li-org">d2l<span class="li-now">current</span></span>
+              <span class="li-org">d2l</span>
               <span class="li-when">sep&thinsp;–&thinsp;dec 2026</span>
             </div>
             <div class="li-row">
@@ -220,42 +239,48 @@
       <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>projects</h2>
       <ul class="projects">
         <li>
-          <a href="https://github.com/nakulpatel0306/amber" target="_blank" rel="noopener">
+          <a class="glass" style="--c:#f0a23b" href="https://github.com/nakulpatel0306/amber" target="_blank" rel="noopener">
+            <span class="p-art" aria-hidden="true"><svg viewBox="0 0 320 200" fill="none"><g stroke="#f0a23b" stroke-opacity=".25"><polygon points="160,30 220.6,65 220.6,135 160,170 99.4,135 99.4,65"/><polygon points="160,53 200.7,76.5 200.7,123.5 160,147 119.3,123.5 119.3,76.5"/><polygon points="160,77 179.9,88.5 179.9,111.5 160,123 140.1,111.5 140.1,88.5"/><path d="M160 30v140M99.4 65l121.2 70M220.6 65 99.4 135"/></g><polygon points="160,42.6 196.4,79 214.6,131.5 160,135 114.5,126.3 120.6,77.3" fill="#f0a23b" fill-opacity=".22" stroke="#f0a23b" stroke-width="1.6"/><g fill="#f0a23b"><circle cx="160" cy="42.6" r="3"/><circle cx="196.4" cy="79" r="3"/><circle cx="214.6" cy="131.5" r="3"/><circle cx="160" cy="135" r="3"/><circle cx="114.5" cy="126.3" r="3"/><circle cx="120.6" cy="77.3" r="3"/></g></svg></span>
             <span class="p-name"><span class="p-title">amber</span><span class="p-role">co-founder</span><span class="arrow" aria-hidden="true">↗</span></span>
             <span class="p-desc">a hiring startup i co-founded, matching candidates and teams on how they work</span>
             <span class="p-tags">react · typescript · fastapi · supabase</span>
           </a>
         </li>
         <li>
-          <a href="https://github.com/nakulpatel0306/atrium" target="_blank" rel="noopener">
+          <a class="glass" style="--c:#a77bdc" href="https://github.com/nakulpatel0306/atrium" target="_blank" rel="noopener">
+            <span class="p-art" aria-hidden="true"><svg viewBox="0 0 320 200" fill="none"><g stroke="#a77bdc" stroke-opacity=".35" fill="#a77bdc" fill-opacity=".06"><rect x="70" y="44" width="180" height="30" rx="8"/><rect x="70" y="128" width="180" height="30" rx="8"/></g><rect x="62" y="84" width="196" height="34" rx="9" fill="#a77bdc" fill-opacity=".16" stroke="#a77bdc" stroke-width="1.4"/><g fill="#a77bdc"><rect x="86" y="56" width="70" height="6" rx="3" fill-opacity=".45"/><rect x="86" y="140" width="84" height="6" rx="3" fill-opacity=".45"/><rect x="80" y="98" width="96" height="6" rx="3" fill-opacity=".9"/><circle cx="232" cy="59" r="4" fill-opacity=".45"/><circle cx="232" cy="143" r="4" fill-opacity=".45"/></g><circle cx="236" cy="101" r="9" fill="#a77bdc"/><path d="m231.5 101 3 3 6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--art-bg)"/></svg></span>
             <span class="p-name"><span class="p-title">atrium</span><span class="arrow" aria-hidden="true">↗</span></span>
             <span class="p-desc">a mac workbench that runs coding agents and checks their work before you see it</span>
             <span class="p-tags">typescript · bun · react · swift</span>
           </a>
         </li>
         <li>
-          <a href="https://github.com/nakulpatel0306/halo" target="_blank" rel="noopener">
+          <a class="glass" style="--c:#4f9dff" href="https://github.com/nakulpatel0306/halo" target="_blank" rel="noopener">
+            <span class="p-art" aria-hidden="true"><svg viewBox="0 0 320 200" fill="none"><circle cx="160" cy="100" r="53" stroke="#4f9dff" stroke-opacity=".2" stroke-width="38"/><path d="M187.6 33.5A72 72 0 0 1 226.5 72.4L191.4 87A34 34 0 0 0 173 68.6Z" fill="#4f9dff" fill-opacity=".85"/><g fill="#4f9dff" fill-opacity=".6"><circle cx="212" cy="100" r="5"/><circle cx="196.8" cy="136.8" r="5"/><circle cx="160" cy="152" r="5"/><circle cx="123.2" cy="136.8" r="5"/><circle cx="108" cy="100" r="5"/><circle cx="123.2" cy="63.2" r="5"/><circle cx="160" cy="48" r="5"/></g><circle cx="196.8" cy="63.2" r="5" style="fill:var(--art-bg)"/><circle cx="160" cy="100" r="14" fill="#4f9dff" fill-opacity=".2" stroke="#4f9dff" stroke-opacity=".6"/></svg></span>
             <span class="p-name"><span class="p-title">halo</span><span class="arrow" aria-hidden="true">↗</span></span>
             <span class="p-desc">a radial action ring for your mac, with claude rewrites and file conversions</span>
             <span class="p-tags">swift · swiftui · appkit · claude</span>
           </a>
         </li>
         <li>
-          <a href="https://github.com/nakulpatel0306/promptcode" target="_blank" rel="noopener">
+          <a class="glass" style="--c:#5a6bff" href="https://github.com/nakulpatel0306/promptcode" target="_blank" rel="noopener">
+            <span class="p-art" aria-hidden="true"><svg viewBox="0 0 320 200" fill="none"><rect x="46" y="52" width="116" height="96" rx="10" fill="#5a6bff" fill-opacity=".12" stroke="#5a6bff" stroke-opacity=".5"/><g fill="#7d8bff"><rect x="60" y="68" width="78" height="5" rx="2.5"/><rect x="60" y="82" width="88" height="5" rx="2.5" fill-opacity=".6"/><rect x="60" y="96" width="62" height="5" rx="2.5" fill-opacity=".6"/><rect x="60" y="110" width="40" height="5" rx="2.5" fill-opacity=".6"/></g><rect x="104" y="108" width="2" height="10" fill="#7d8bff"/><g transform="translate(184 58)"><g fill="#3ec98f" fill-opacity=".85"><rect x="0" y="0" width="14" height="14" rx="3"/><rect x="18" y="0" width="14" height="14" rx="3"/><rect x="36" y="0" width="14" height="14" rx="3"/><rect x="54" y="0" width="14" height="14" rx="3"/><rect x="72" y="0" width="14" height="14" rx="3"/><rect x="0" y="18" width="14" height="14" rx="3"/><rect x="36" y="18" width="14" height="14" rx="3"/><rect x="54" y="18" width="14" height="14" rx="3"/><rect x="72" y="18" width="14" height="14" rx="3"/><rect x="0" y="36" width="14" height="14" rx="3"/><rect x="18" y="36" width="14" height="14" rx="3"/><rect x="36" y="36" width="14" height="14" rx="3"/><rect x="72" y="36" width="14" height="14" rx="3"/><rect x="0" y="54" width="14" height="14" rx="3"/><rect x="18" y="54" width="14" height="14" rx="3"/><rect x="36" y="54" width="14" height="14" rx="3"/><rect x="54" y="54" width="14" height="14" rx="3"/><rect x="72" y="54" width="14" height="14" rx="3"/><rect x="0" y="72" width="14" height="14" rx="3"/><rect x="18" y="72" width="14" height="14" rx="3"/><rect x="54" y="72" width="14" height="14" rx="3"/><rect x="72" y="72" width="14" height="14" rx="3"/></g><g fill="#f0616d"><rect x="18" y="18" width="14" height="14" rx="3"/><rect x="54" y="36" width="14" height="14" rx="3"/><rect x="36" y="72" width="14" height="14" rx="3"/></g></g></svg></span>
             <span class="p-name"><span class="p-title">promptcode</span><span class="arrow" aria-hidden="true">↗</span></span>
             <span class="p-desc">leetcode for interviews where ai is allowed, graded by hidden tests</span>
             <span class="p-tags">typescript · react · vite · claude</span>
           </a>
         </li>
         <li>
-          <a href="https://github.com/nakulpatel0306/hoopdex" target="_blank" rel="noopener">
+          <a class="glass" style="--c:#e5484d" href="https://github.com/nakulpatel0306/hoopdex" target="_blank" rel="noopener">
+            <span class="p-art" aria-hidden="true"><svg viewBox="0 0 320 200" fill="none"><g fill="#e5484d" fill-opacity=".15"><rect x="56" y="52" width="148" height="12" rx="6"/><rect x="56" y="76" width="148" height="12" rx="6"/><rect x="56" y="100" width="148" height="12" rx="6"/><rect x="56" y="124" width="148" height="12" rx="6"/></g><g fill="#e5484d"><rect x="56" y="52" width="131" height="12" rx="6"/><rect x="56" y="76" width="98" height="12" rx="6" fill-opacity=".75"/><rect x="56" y="100" width="142" height="12" rx="6"/><rect x="56" y="124" width="70" height="12" rx="6" fill-opacity=".55"/></g><path d="M220 94a28 28 0 0 1 56 0z" fill="#e5484d" fill-opacity=".35"/><circle cx="248" cy="94" r="30" stroke="#e5484d" stroke-width="2"/><path d="M218 94h60" stroke="#e5484d" stroke-width="2"/><circle cx="248" cy="94" r="8" stroke="#e5484d" stroke-width="2" style="fill:var(--art-bg)"/></svg></span>
             <span class="p-name"><span class="p-title">hoopdex</span><span class="arrow" aria-hidden="true">↗</span></span>
             <span class="p-desc">every nba player matched to the pokémon that plays like them, by percentile</span>
             <span class="p-tags">typescript · react · vite · bun</span>
           </a>
         </li>
         <li>
-          <a href="https://github.com/nakulpatel0306/swish-nba-match-predictor" target="_blank" rel="noopener">
+          <a class="glass" style="--c:#ee7f2d" href="https://github.com/nakulpatel0306/swish-nba-match-predictor" target="_blank" rel="noopener">
+            <span class="p-art" aria-hidden="true"><svg viewBox="0 0 320 200" fill="none"><defs><linearGradient id="sw" x1="0" y1="50" x2="0" y2="150" gradientUnits="userSpaceOnUse"><stop stop-color="#ee7f2d" stop-opacity=".25"/><stop offset="1" stop-color="#ee7f2d" stop-opacity="0"/></linearGradient></defs><path d="M48 100h224" stroke="#ee7f2d" stroke-opacity=".4" stroke-dasharray="3 5"/><path d="M48 112C70 116 82 124 100 118s26-30 46-26 24 24 42 14 22-38 40-44 30 4 44-4V150H48Z" fill="url(#sw)"/><path d="M48 112C70 116 82 124 100 118s26-30 46-26 24 24 42 14 22-38 40-44 30 4 44-4" stroke="#ee7f2d" stroke-width="2.2" stroke-linecap="round"/><circle cx="272" cy="58" r="11" stroke="#ee7f2d" stroke-opacity=".4"/><circle cx="272" cy="58" r="5" fill="#ee7f2d"/></svg></span>
             <span class="p-name"><span class="p-title">swish</span><span class="arrow" aria-hidden="true">↗</span></span>
             <span class="p-desc">nba game outcomes predicted from scraped box scores and rolling team form</span>
             <span class="p-tags">python · xgboost · scikit-learn · playwright</span>
@@ -268,29 +293,35 @@
     <!-- ===================== education ===================== -->
     <section class="block rise" id="education">
       <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2 2.6 8.6 12 13l9.4-4.4z"/><path d="M6.6 10.7V16c0 1.4 2.4 2.7 5.4 2.7s5.4-1.3 5.4-2.7v-5.3"/></svg>education</h2>
-      <ul class="list">
-        <li>
-          <div class="li-row">
-            <span class="li-org">bachelor of science, computer science</span>
-            <span class="li-when">wilfrid laurier university</span>
-          </div>
-          <div class="li-row">
-            <span class="li-role">concentration in big data</span>
-            <span class="li-where">waterloo, canada</span>
-          </div>
-        </li>
-        <li>
-          <div class="li-row">
-            <span class="li-org">bachelor of business administration</span>
-            <span class="li-when">wilfrid laurier university</span>
-          </div>
-          <div class="li-row">
-            <span class="li-role">concentration in finance</span>
-            <span class="li-where">waterloo, canada</span>
-          </div>
-        </li>
-      </ul>
-      <p class="edu-note">graduating august 2027 <span class="at">·</span> available september 2027</p>
+      <div class="git">
+        <svg class="git-graph" viewBox="0 0 80 256" fill="none" aria-hidden="true">
+          <path class="g-main" pathLength="1" d="M14 224V32"/>
+          <path class="g-cs" pathLength="1" d="M14 224C14 200 40 206 40 182V74C40 50 14 56 14 32"/>
+          <path class="g-bba" pathLength="1" d="M14 224C14 204 66 210 66 184V82C66 50 14 60 14 32"/>
+          <circle class="g-root" cx="14" cy="224" r="5.5"/>
+          <circle class="g-dot-cs" cx="40" cy="96" r="5.5"/>
+          <circle class="g-dot-bba" cx="66" cy="160" r="5.5"/>
+          <circle class="g-head" cx="14" cy="32" r="7.5"/>
+        </svg>
+        <ol class="git-log">
+          <li>
+            <div><span class="li-org">graduating august 2027</span><span class="li-role">available september 2027</span></div>
+            <span class="ref ref-head">head</span>
+          </li>
+          <li>
+            <div><span class="li-org">bachelor of science, computer science</span><span class="li-role">concentration in big data</span></div>
+            <span class="ref ref-cs">cs</span>
+          </li>
+          <li>
+            <div><span class="li-org">bachelor of business administration</span><span class="li-role">concentration in finance</span></div>
+            <span class="ref ref-bba">bba</span>
+          </li>
+          <li>
+            <div><span class="li-org">wilfrid laurier university</span><span class="li-role">waterloo, canada</span></div>
+            <span class="ref">main</span>
+          </li>
+        </ol>
+      </div>
     </section>
 
     <!-- ===================== skills ===================== -->

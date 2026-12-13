@@ -14,9 +14,12 @@ My personal developer portfolio and the version I keep updated: one lowercase co
 ## Features
 
 - Light and dark themes, remembered between visits
+- A chrome name whose band of colour follows the pointer
+- A 3D cartoon of me that changes outfit on every click
+- Work as a timeline and education as a git graph, both drawn in as you scroll
+- Project cards with drawn art for each project, tilting under the pointer
 - Command palette on Cmd+K for jumping around the page
 - Typewriter role line and text that decodes on load
-- Glass cards that tilt under the pointer, over a drifting background
 - Skills filtered into groups, interests scrolling on a loop
 - Every animation respects `prefers-reduced-motion`
 
@@ -27,11 +30,11 @@ My personal developer portfolio and the version I keep updated: one lowercase co
 ├── index.html       # Sections: Intro, About, Work, Projects, Education, Skills, Elsewhere
 ├── 404.html         # Same shell, for a mistyped URL
 ├── style.css        # Themes, background, glass, layout
-├── script.js        # Theme, command palette, typewriter, animations
+├── script.js        # Theme, command palette, typewriter, outfits, animations
 ├── build.js         # Copies the site into dist/ for deployment
 ├── wrangler.jsonc   # Cloudflare Workers config and the custom domains
 ├── package.json     # Build and deploy scripts, no dependencies
-└── assets/          # Icons, link preview image and resume PDF
+└── assets/          # Icons, logos, outfits, link preview image and resume PDF
 ```
 
 ## Running Locally
@@ -55,4 +58,4 @@ To deploy by hand, run `npm run deploy`. It needs `npx wrangler login` once.
 
 ## Previous Versions
 
-Four earlier designs can still be browsed as commits on GitHub: [The World](https://github.com/nakulpatel0306/my-portfolio-website/tree/2895f13), [Bento](https://github.com/nakulpatel0306/my-portfolio-website/tree/53be7be), [Origin Story](https://github.com/nakulpatel0306/my-portfolio-website/tree/27bf8d7) and an [IDE-style build](https://github.com/nakulpatel0306/my-portfolio-website/tree/a2260e1). The site before all of them is archived at [portfolio-website-archive](https://github.com/nakulpatel0306/portfolio-website-archive).
+Five earlier designs can still be browsed as commits on GitHub: the [minimal column](https://github.com/nakulpatel0306/my-portfolio-website/tree/1411810) this one grew out of, [The World](https://github.com/nakulpatel0306/my-portfolio-website/tree/2895f13), [Bento](https://github.com/nakulpatel0306/my-portfolio-website/tree/53be7be), [Origin Story](https://github.com/nakulpatel0306/my-portfolio-website/tree/27bf8d7) and an [IDE-style build](https://github.com/nakulpatel0306/my-portfolio-website/tree/a2260e1). The site before all of them is archived at [portfolio-website-archive](https://github.com/nakulpatel0306/portfolio-website-archive).

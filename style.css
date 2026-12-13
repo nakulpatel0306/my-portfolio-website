@@ -337,11 +337,6 @@ h2 {
   font-weight: 500;
   color: var(--text);
 }
-.li-now {
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--faint);
-}
 .li-role {
   font-size: 14.5px;
   color: var(--muted);
@@ -1182,3 +1177,325 @@ body::after {
   transition: background 0.15s ease;
 }
 #work .list li:hover .li-logo::after { background: var(--text); }
+
+/* ============================================================
+   chrome — the colours of the N mark, used for the name, the
+   timeline and the background. Light mode darkens every stop so
+   the name keeps its contrast on paper.
+   ============================================================ */
+:root {
+  --display: 'Unbounded', var(--sans);
+  --chrome-0: #3d444c;
+  --chrome-1: #5d656e;
+  --chrome-hi: #121417;
+  --ch-1: #8a6cf5;
+  --ch-2: #5a2bd8;
+  --ch-3: #b9409c;
+  --art-bg: #f7f7fa;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --chrome-0: #cfd6dc;
+    --chrome-1: #aab4bd;
+    --chrome-hi: #ffffff;
+    --ch-1: #cbb9ff;
+    --ch-2: #9a6bff;
+    --ch-3: #ee90de;
+    --art-bg: #141519;
+  }
+}
+:root[data-theme="dark"] {
+  --chrome-0: #cfd6dc;
+  --chrome-1: #aab4bd;
+  --chrome-hi: #ffffff;
+  --ch-1: #cbb9ff;
+  --ch-2: #9a6bff;
+  --ch-3: #ee90de;
+  --art-bg: #141519;
+}
+
+/* the mark, top left */
+.mark { display: flex; }
+.mark img {
+  width: 30px;
+  height: 30px;
+  transition: transform 0.25s var(--ease);
+}
+.mark:hover img { transform: rotate(-8deg) scale(1.06); }
+
+/* chrome text: the N's colours as a light band (--sx) across the letters */
+.chrome {
+  background: linear-gradient(100deg,
+    var(--chrome-0) 0%, var(--chrome-hi) calc(var(--sx, 40%) - 18%),
+    var(--ch-1) calc(var(--sx, 40%) - 6%), var(--ch-2) var(--sx, 40%),
+    var(--ch-3) calc(var(--sx, 40%) + 7%), var(--chrome-hi) calc(var(--sx, 40%) + 18%),
+    var(--chrome-1) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@media print {
+  /* backgrounds don't print, so clipped text would vanish */
+  .chrome { background: none; color: #000; }
+}
+
+/* the name fills the column on one line at every width; the light band
+   (--sx) is moved by script.js as the pointer crosses the page */
+.intro h1.name {
+  font: 800 min(calc((var(--max) - 48px) / 6.9), calc((100vw - 48px) / 6.9))/1.05 var(--display);
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  padding-bottom: 0.06em;
+  overflow: clip;
+}
+.intro .role { margin-top: 6px; }
+
+/* ------------------------------------------------------------
+   project cards — each with a drawing in the project's colour (--c)
+   ------------------------------------------------------------ */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.projects li { display: flex; }
+.projects a.glass {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+  padding: 7px 7px 14px;
+  border-radius: 14px;
+  transition: border-color 0.25s ease, transform 0.25s var(--ease);
+}
+.projects a.glass:hover {
+  background: var(--glass);
+  border-color: color-mix(in srgb, var(--c) 50%, var(--glass-line));
+  transform: translateY(-2px);
+}
+.p-art {
+  display: block;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 11px;
+  overflow: hidden;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(120% 90% at 50% 108%, color-mix(in srgb, var(--c) 22%, transparent), transparent 62%),
+    radial-gradient(circle, color-mix(in srgb, var(--text) 8%, transparent) 1px, transparent 1.3px) 0 0 / 14px 14px,
+    var(--art-bg);
+}
+.p-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s var(--ease);
+}
+.projects a:hover .p-art svg { transform: scale(1.06); }
+.projects .p-name,
+.projects .p-desc,
+.projects .p-tags { padding: 0 6px; }
+.projects a:hover .arrow { color: var(--c); }
+/* cards are narrow; balancing keeps a description from ending on one or two words */
+.projects .p-desc { text-wrap: balance; }
+
+/* ------------------------------------------------------------
+   work timeline — the logos sit on a rail drawn in the chrome
+   colours, which fills in as the section scrolls into view
+   ------------------------------------------------------------ */
+.timeline { position: relative; }
+.timeline::before,
+.timeline::after {
+  content: '';
+  position: absolute;
+  left: 16.5px;
+  top: 28px;
+  bottom: 28px;
+  width: 1.5px;
+  border-radius: 1px;
+}
+.timeline::after { background: var(--line); }
+.timeline::before {
+  z-index: 1;
+  background: linear-gradient(var(--ch-1), var(--ch-2) 55%, var(--ch-3));
+  transform-origin: top;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .timeline::before {
+      animation: rail-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 55%;
+    }
+  }
+}
+@keyframes rail-fill { from { transform: scaleY(0); } }
+
+#work .timeline li { border-bottom: 0; padding: 10px 0; }
+.timeline .li-logo {
+  z-index: 2;
+  background: var(--bg);
+  transition: transform 0.25s var(--ease), border-color 0.25s ease;
+}
+#work .timeline li:hover .li-logo { transform: scale(1.08); border-color: var(--ch-2); }
+/* the most recent role gets the chrome ring */
+#work .timeline li:first-child .li-logo {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    linear-gradient(135deg, var(--ch-1), var(--ch-2), var(--ch-3)) border-box;
+}
+
+
+
+/* ------------------------------------------------------------
+   wider page: the column grows, the reading measure doesn't
+   ------------------------------------------------------------ */
+:root { --max: 54rem; }
+
+.p-art { aspect-ratio: 2 / 1; }
+
+/* the name sweeps once on load, then the pointer takes the light */
+@property --sx {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 40%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro h1.name { animation: sweep 1.8s 0.3s var(--ease); }
+}
+@keyframes sweep { from { --sx: -30%; } }
+
+/* ------------------------------------------------------------
+   about — he stands on the left, turned toward the text, and the
+   text keeps its reading measure on the right
+   ------------------------------------------------------------ */
+#about {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  column-gap: 36px;
+}
+/* the figure spans the text and the interests, his head level with the
+   first lines of copy */
+#about .me { grid-column: 1; grid-row: 1 / span 2; margin-top: 14px; }
+#about .about-text { grid-column: 2; }
+#about .marquee { grid-column: 2; margin-top: 22px; }
+.me { margin: 0; }
+.me img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* the crop stops at the hips; fade it into the page instead of a hard edge */
+  -webkit-mask-image: linear-gradient(#000 78%, transparent);
+  mask-image: linear-gradient(#000 78%, transparent);
+  transform-origin: 50% 100%;
+  transition: transform 0.5s var(--ease);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .me:hover img { transform: rotate(-2deg) translateY(-4px); }
+}
+/* he is a button: each click puts him in the next outfit */
+.outfits {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 14px;
+}
+.outfits:focus-visible { outline: 2px solid var(--ch-2); outline-offset: 4px; }
+/* the swap: he ducks a little and pops back up in the new outfit */
+.outfits.swap img { animation: swap 0.42s var(--ease); }
+@keyframes swap {
+  40% { transform: translateY(6px) scale(0.96, 0.94); filter: brightness(1.15); }
+}
+@media (prefers-reduced-motion: reduce) { .outfits.swap img { animation: none; } }
+
+/* ------------------------------------------------------------
+   education — drawn as a git graph: laurier is main, each degree
+   is a branch, and graduating is the merge at head
+   ------------------------------------------------------------ */
+.git { position: relative; padding-left: 96px; }
+.git-graph { position: absolute; left: 0; top: 0; width: 80px; height: 256px; }
+.git-graph path { stroke-width: 2; stroke-linecap: round; }
+.g-main { stroke: var(--ch-2); }
+.g-cs { stroke: var(--ch-1); }
+.g-bba { stroke: var(--ch-3); }
+.g-root { fill: var(--bg); stroke: var(--ch-2); stroke-width: 2; }
+.g-dot-cs { fill: var(--ch-1); }
+.g-dot-bba { fill: var(--ch-3); }
+.g-head {
+  fill: var(--ch-2);
+  stroke: color-mix(in srgb, var(--ch-2) 35%, transparent);
+  stroke-width: 6;
+  paint-order: stroke;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .git-graph path {
+      stroke-dasharray: 1;
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+  }
+}
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+.git-log { list-style: none; }
+.git-log li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 64px;
+}
+.git-log li > div { display: flex; flex-direction: column; line-height: 1.45; min-width: 0; }
+.git-log .li-org { font-weight: 500; }
+.ref {
+  flex-shrink: 0;
+  padding: 1px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+.ref-head { color: var(--ch-2); border-color: color-mix(in srgb, var(--ch-2) 45%, transparent); }
+.ref-cs { color: var(--ch-1); border-color: color-mix(in srgb, var(--ch-1) 45%, transparent); }
+.ref-bba { color: var(--ch-3); border-color: color-mix(in srgb, var(--ch-3) 45%, transparent); }
+
+@media (max-width: 600px) {
+  #about { grid-template-columns: 1fr; }
+  .me { order: -1; width: 150px; margin-bottom: 16px; }
+  .projects { grid-template-columns: 1fr; }
+  .ref { display: none; }
+}
+
+/* the typed title answers the name: bigger, in the text colour, with a
+   caret in the chrome colours so it reads as part of the same moment */
+.intro .role {
+  margin-top: 4px;
+  font-size: clamp(19px, 2.6vw, 25px);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+.intro .caret {
+  width: 3px;
+  height: 0.95em;
+  margin-left: 4px;
+  border-radius: 2px;
+  background: linear-gradient(var(--ch-1), var(--ch-2), var(--ch-3));
+}
+@media (max-width: 600px) {
+  #about .me { grid-column: auto; grid-row: auto; margin-top: 0; }
+  #about .about-text, #about .marquee { grid-column: auto; }
+}
+
+/* 404: the code gets the same chrome as the name */
+.lost .lost-code {
+  margin-bottom: 10px;
+  font: 800 clamp(96px, 22vw, 180px)/1 var(--display);
+  letter-spacing: -0.04em;
+}
