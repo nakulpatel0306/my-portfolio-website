@@ -145,7 +145,7 @@ if (motionOK()) $$('[data-scramble]').forEach((el, i) => setTimeout(() => scramb
    Deleting runs faster than typing, which is what makes it read
    as typing rather than as a ticker.
    ============================================================ */
-const TITLES = ['software developer', 'ml engineer', 'full stack developer'];
+const TITLES = ['software developer', 'ml engineer', 'full stack developer', 'product engineer', 'forward deployed engineer'];
 const typeEl = $('#type');
 
 if (typeEl && motionOK()) {
