@@ -1266,10 +1266,16 @@ body::after {
   margin: 0;
   padding: 7px 7px 14px;
   border-radius: 14px;
+  /* six big panels re-blurring the drifting background on every frame
+     made scrolling hitch (95th percentile frame 107ms, 40ms without).
+     A solid frosted fill looks the same at this size and costs nothing. */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: color-mix(in srgb, var(--glass) 70%, var(--bg));
   transition: border-color 0.25s ease, transform 0.25s var(--ease);
 }
 .projects a.glass:hover {
-  background: var(--glass);
+  background: color-mix(in srgb, var(--glass) 70%, var(--bg));
   border-color: color-mix(in srgb, var(--c) 50%, var(--glass-line));
   transform: translateY(-2px);
 }
