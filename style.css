@@ -364,14 +364,14 @@ h2 {
    projects
    ------------------------------------------------------------ */
 .projects { list-style: none; }
-.projects a {
+.projects .glass {
   display: block;
   padding: 12px 12px 13px;
   margin: 0 -12px;
   border-radius: 8px;
   transition: background 0.15s ease;
 }
-.projects a:hover { background: var(--hover); }
+.projects .glass:hover { background: var(--hover); }
 
 .p-name {
   display: block;
@@ -398,7 +398,6 @@ h2 {
   transform: translateY(-1px);
   transition: transform 0.18s ease, color 0.18s ease;
 }
-.projects a:hover .arrow,
 .p-more:hover .arrow {
   color: var(--text);
   transform: translate(2px, -3px);
@@ -434,7 +433,6 @@ h2 {
 
 /* a dotted rule under anything clickable, going solid on hover */
 .links a > span:not(.out),
-.projects .p-title,
 .p-more > span:not(.arrow) {
   text-decoration: underline;
   text-decoration-style: dotted;
@@ -444,7 +442,6 @@ h2 {
   transition: text-decoration-color 0.18s ease;
 }
 .links a:hover > span:not(.out),
-.projects a:hover .p-title,
 .p-more:hover > span:not(.arrow) { text-decoration-color: var(--text); }
 
 /* anything that opens a new tab grows a little arrow on hover */
@@ -1259,7 +1256,7 @@ body::after {
   gap: 12px;
 }
 .projects li { display: flex; }
-.projects a.glass {
+.projects .glass {
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -1274,7 +1271,7 @@ body::after {
   background: color-mix(in srgb, var(--glass) 70%, var(--bg));
   transition: border-color 0.25s ease, transform 0.25s var(--ease);
 }
-.projects a.glass:hover {
+.projects .glass:hover {
   background: color-mix(in srgb, var(--glass) 70%, var(--bg));
   border-color: color-mix(in srgb, var(--c) 50%, var(--glass-line));
   transform: translateY(-2px);
@@ -1297,11 +1294,40 @@ body::after {
   height: 100%;
   transition: transform 0.6s var(--ease);
 }
-.projects a:hover .p-art svg { transform: scale(1.06); }
+.projects .glass:hover .p-art svg { transform: scale(1.06); }
 .projects .p-name,
 .projects .p-desc,
 .projects .p-tags { padding: 0 6px; }
-.projects a:hover .arrow { color: var(--c); }
+/* the card is no longer one link, so each place it can go gets its own: the live site
+   first where there is one, then the code */
+.p-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding: 18px 6px 0;
+}
+/* buttons rather than text links, so they read as the way into each project */
+.p-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px 7px 11px;
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  background: var(--glass);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+.p-btn .ico { width: 15px; height: 15px; transition: color 0.18s ease; }
+.p-btn:hover {
+  border-color: color-mix(in srgb, var(--c) 60%, var(--glass-line));
+  background: color-mix(in srgb, var(--c) 12%, var(--glass));
+}
+.p-btn:hover .ico { color: var(--c); }
+.p-btn:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
 /* cards are narrow; balancing keeps a description from ending on one or two words */
 .projects .p-desc { text-wrap: balance; }
 

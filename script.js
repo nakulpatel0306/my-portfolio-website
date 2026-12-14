@@ -566,4 +566,4 @@ outfits.addEventListener('click', () => {
 });
 
 /* project cards lean toward the pointer, like the widgets */
-if (motionOK() && finePointer.matches) $$('.projects a.glass').forEach((el) => springTilt(el));
+if (motionOK() && finePointer.matches) $$('.projects .glass').forEach((el) => springTilt(el));
